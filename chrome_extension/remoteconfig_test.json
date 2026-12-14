@@ -312,6 +312,21 @@
       "brandLabels": ["ブランド", "ブランド名", "メーカー", "メーカー名"]
     }
   },
+  "rakutenBooksConfig": {
+    "selectors": {
+      "title": "meta[property=\"og:title\"]",
+      "price": "#productInfo [itemprop=\"price\"]",
+      "images": "#imageSlider [data-src]",
+      "fallbackImage": "meta[property=\"og:image\"]",
+      "cart": "#purchaseBox button.new_addToCart",
+      "stock": "#purchaseBox .stockInfo .variables",
+      "specItems": "#productDetailedDescription li.productInfo",
+      "specLabel": ".category",
+      "specValue": ".categoryValue",
+      "isbn": "#duplicate-alert",
+      "description": "#editArea2"
+    }
+  },
   "rakutenFashionConfig": {
     "scrap": {
       "thumbnailSelector": ".item-images-thumbnail-item",
