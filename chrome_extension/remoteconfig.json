@@ -490,7 +490,9 @@
           "rule.productNameSs": "productNameSs는 스마트스토어 전용 노출 상품명입니다. 브랜드·상품군·핵심 속성을 자연스러운 어순으로 조합하고, 키워드 반복·과장 문구 없이 50자 내외로 작성하세요.",
           "rule.keywords": "keywords는 빈 값 없는 자연스러운 검색 키워드로 작성하세요.",
           "rule.keepFields": "oriData, productId, markets의 값·순서와 입력에 없는 필드는 변경하지 마세요.",
-          "rule.smartStoreChars": "스마트스토어가 포함되면 번역 결과에 다음 특수문자를 쓰지 마세요: \\ * ? \" < >"
+          "rule.smartStoreChars": "스마트스토어가 포함되면 번역 결과에 다음 특수문자를 쓰지 마세요: \\ * ? \" < >",
+          "output.format": "첫 줄 {{startMarker}}, 다음 줄부터 유효한 JSON을 javascript 마크다운 코드블록 하나에 담고, 마지막 줄 {{endMarker}}만 출력하세요. (코드블록 언어 태그는 json이 아니라 javascript로 쓰세요.) 마커는 코드블록 밖에 두고, 설명·주석은 금지합니다.",
+          "output.noProse": "작성한 결과를 문장이나 표로 따로 설명하지 말고 코드블록 안의 JSON에만 담으세요."
         }
       },
       "optionName": {
@@ -500,7 +502,9 @@
           "rule.buyerInference": "상품명과 markets를 바탕으로 예상 구매자의 연령대·성별·관심 특성을 먼저 내부적으로 추론하고, 그 결과를 옵션명 작성에 반영하세요. 추론 내용은 JSON에 추가하지 마세요.",
           "rule.optionName": "optionInfos의 각 oriData를 자연스러운 한국어 옵션명으로 번역하여 transMap.ko에 입력하세요.",
           "rule.keepFields": "oriData, productId, optionInfos[].path, markets의 값·순서, optionInfos의 개수와 입력에 없는 필드는 변경하지 마세요.",
-          "rule.smartStoreChars": "스마트스토어가 포함되면 번역 결과에 다음 특수문자를 쓰지 마세요: \\ * ? \" < >"
+          "rule.smartStoreChars": "스마트스토어가 포함되면 번역 결과에 다음 특수문자를 쓰지 마세요: \\ * ? \" < >",
+          "output.format": "첫 줄 {{startMarker}}, 다음 줄부터 유효한 JSON을 javascript 마크다운 코드블록 하나에 담고, 마지막 줄 {{endMarker}}만 출력하세요. (코드블록 언어 태그는 json이 아니라 javascript로 쓰세요.) 마커는 코드블록 밖에 두고, 설명·주석은 금지합니다.",
+          "output.noProse": "작성한 결과를 문장이나 표로 따로 설명하지 말고 코드블록 안의 JSON에만 담으세요."
         }
       },
       "marketAttr": {
@@ -518,7 +522,8 @@
           "rule.categoryMismatch": "후보값 전체가 이 상품과 다른 품목(예: 의류 상품인데 공구 관련 후보)이라 고를 수 있는 항목이 하나도 없으면 categoryMismatch 를 true 로 두고, omissionNote 에 어떤 품목의 후보로 보이는지 적으세요. 일부라도 고를 수 있으면 categoryMismatch 는 넣지 마세요.",
           "rule.coupangFilters": "coupang.filters의 key는 입력 filters의 key를 그대로 사용하고, inputType이 SELECT면 values 중 하나만 value로 선택하세요.",
           "rule.smartStoreAttributes": "smartStore.attributes의 attributeId/attributeKey는 입력 attributes의 id/key를 그대로 사용하고, valueIds는 values의 id 중에서 count 개수 이하로 선택하세요.",
-          "rule.keepFields": "requestId와 productId는 입력 값을 그대로 유지하고, 입력에 없는 값을 지어내거나 출력 형식에 없는 필드를 추가하지 마세요."
+          "rule.keepFields": "requestId와 productId는 입력 값을 그대로 유지하고, 입력에 없는 값을 지어내거나 출력 형식에 없는 필드를 추가하지 마세요.",
+          "output.format": "첫 줄 {{startMarker}}, 다음 줄부터 아래 형식의 유효한 JSON을 javascript 마크다운 코드블록 하나에 담고, 마지막 줄 {{endMarker}}만 출력하세요. (코드블록 언어 태그는 json이 아니라 javascript로 쓰세요.) 마커는 코드블록 밖에 두고, 설명·주석은 금지합니다."
         }
       },
       "optionStructure": {
@@ -544,7 +549,8 @@
           "rule.noNewIds": "입력에 없는 ID나 key를 만들지 마세요. sourceValueKey 는 입력 값만 참조하세요.",
           "rule.coupangMatching": "targetType 을 쿠팡 필수옵션에 매칭할 때는 입력 requiredOptions 의 fieldKey/key 를 coupangFieldKey/coupangOptionKey 에 그대로 넣으세요. 쿠팡 '색상'은 실제 색상 외에 스타일·모델명·패턴명 같은 상품 대표 구분값도 매칭할 수 있으며, coupangOptionKey 는 확장 표시명이 아니라 원본 key 를 사용하세요.",
           "rule.quantity": "수량 필수옵션(coupangOptionKey {{quantityOptionKey}})은 optionStructure 가 아니라 requiredOptions 에 quantity(양의 정수 문자열)와 usableUnits 중 unit 으로 답하세요.",
-          "rule.keepFields": "baseStructureHash, requestId, productId 는 입력 값을 그대로 유지하세요."
+          "rule.keepFields": "baseStructureHash, requestId, productId 는 입력 값을 그대로 유지하세요.",
+          "output.format": "첫 줄 {{startMarker}}, 다음 줄부터 아래 형식의 유효한 JSON을 javascript 마크다운 코드블록 하나에 담고, 마지막 줄 {{endMarker}}만 출력하세요. (코드블록 언어 태그는 json이 아니라 javascript로 쓰세요.) 마커는 코드블록 밖에 두고, 설명·주석은 금지합니다."
         }
       },
       "productDetail": {
@@ -555,7 +561,8 @@
           "rule.mustHeading": "필수 규칙",
           "rule.noInvention": "1. 입력에 없는 성능, 효과, 인증, 원산지, 소재, 규격을 만들지 마세요.",
           "rule.keepFields": "2. requestId, productId, baseServerRevision, baseEditorHash를 입력값 그대로 유지하세요.",
-          "rule.noMarkup": "3. raw HTML, CSS, JavaScript를 출력하지 마세요."
+          "rule.noMarkup": "3. raw HTML, CSS, JavaScript를 출력하지 마세요.",
+          "output.json": "* 그다음 줄부터 JSON.parse 가능한 JSON을 javascript 마크다운 코드블록 하나에 담아 출력하세요. (코드블록 언어 태그는 json이 아니라 javascript로 쓰세요.)"
         }
       }
     }
